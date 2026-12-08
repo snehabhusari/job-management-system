@@ -1,10 +1,19 @@
 
+import os
 import psycopg
+from dotenv import load_dotenv
 
-DATABASE_URL = "postgresql://postgres:Sneha123@localhost:5432/job_management"
+load_dotenv()
 
 def get_connection():
-    return psycopg.connect(DATABASE_URL)
+    return psycopg.connect(
+        host=os.getenv("PGHOST"),
+        port=os.getenv("PGPORT", "5432"),
+        dbname=os.getenv("PGDATABASE"),
+        user=os.getenv("PGUSER"),
+        password=os.getenv("PGPASSWORD")
+    )
+
 
 def create_candidates_table():
     conn = get_connection()
